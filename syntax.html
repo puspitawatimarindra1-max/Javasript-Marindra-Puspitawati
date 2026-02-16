@@ -1,0 +1,59 @@
+// Ini adalah komentar satu baris 
+var x = 10; // Mendeklarasikan variabel 
+console.log(x); // Output: 10 
+/* 
+ Ini adalah komentar 
+ multi-baris 
+*/
+let a = 5;
+const b = 10;
+let result = a + b;
+console.log(result); // Output: 15
+if (a < b && result === 15) {
+console.log("Kondisi terpenuhi!");
+}
+
+let str = "123";
+let num = Number(str);
+console.log(num + 1); // Output: 124
+let x = 20;
+if (x > 10) {
+console.log("X lebih besar dari 10");
+} else {
+console.log("X kurang dari atau sama dengan 10");
+}
+for (let i = 1; i <= 5; i++) {
+console.log(i); // Output: 1, 2, 3, 4, 5
+}
+
+<button id="myButton">Klik Saya</button>
+<p id="message">Tunggu...</p>
+<script>
+document.getElementById("myButton").addEventListener("click",
+function() {
+document.getElementById("message").innerHTML = "Tombol telah
+diklik!";
+});
+</script>
+
+setTimeout(function() {
+console.log("Ini muncul setelah 3 detik");
+}, 3000); // 3 detik
+setInterval(function() {
+console.log("Ini muncul setiap 2 detik");
+}, 2000); // 2 detik
+
+<form id="myForm">
+<input type="text" id="fname" name="fname">
+<button type="button" onclick="validateForm()">Kirim</button>
+</form>
+<script>
+function validateForm() {
+let x = document.getElementById("fname").value;
+if (x == "") {
+alert("Nama harus diisi!");
+} else {
+alert("Form disubmit!");
+}
+}
+</script>

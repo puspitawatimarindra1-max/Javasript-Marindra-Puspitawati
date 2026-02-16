@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kompilasi Praktikum JavaScript Dasar</title>
+    <style>
+        /* Bagian 10.1 & 10.2: CSS untuk Animasi [cite: 204, 209, 228] */
+        @keyframes example {
+            0% { background-color: red; left: 0px; }
+            50% { background-color: yellow; left: 200px; }
+            100% { background-color: green; left: 0px; }
+        }
+
+        .box {
+            position: relative;
+            width: 100px;
+            height: 100px;
+            background-color: red;
+            animation: none; /* Default awal tidak berjalan [cite: 214, 241] */
+            margin: 10px 0;
+        }
+
+        /* Bagian 10.3: Animasi dengan Transition [cite: 275, 282] */
+        .animate {
+            width: 100px;
+            height: 100px;
+            background-color: red;
+            position: relative;
+            left: 0px;
+            transition: 2s ease-in-out;
+            margin: 10px 0;
+        }
+
+        .move {
+            left: 200px;
+        }
+
+        /* Bagian 10.4: Box untuk requestAnimationFrame [cite: 295] */
+        #boxRAF {
+            width: 50px;
+            height: 50px;
+            background-color: blue;
+            position: absolute;
+            top: 600px; /* Menghindari tumpang tindih */
+        }
+
+        /* Bagian 10.5: Animasi Responsif  */
+        @media (max-width: 600px) {
+            #boxRAF {
+                background-color: blue;
+            }
+        }
+
+        section {
+            border-bottom: 2px solid #ccc;
+            padding: 20px;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <section>
+        <h1 id="demo">Hello World!</h1>
+        <button onclick="changeContent()">Klik Saya (Ubah Konten)</button>
+    </section>
+
+    <section>
+        <button id="myButton">Klik Saya (Event Listener)</button>
+        <p id="message">Tunggu...</p>
+    </section>
+
+    <section>
+        <form id="myForm">
+            <label for="fname">Nama:</label>
+            <input type="text" id="fname" name="fname">
+            <button type="button" onclick="validateForm()">Kirim Form</button>
+        </form>
+    </section>
+
+    <section>
+        <h3>Animasi CSS & Transition</h3>
+        <div id="myBox" class="box"></div>
+        <button onclick="startAnimation()">Mulai Animasi (@keyframes)</button>
+        <button onclick="stopAnimation()">Hentikan Animasi</button>
+        <br><br>
+        <div id="boxTransition" class="animate"></div>
+        <button onclick="moveBox()">Gerakkan Kotak (Transition)</button>
+    </section>
+
+    <div id="boxRAF"></div>
+    <section style="margin-top: 150px;">
+        <button onclick="startRAF()">Mulai requestAnimationFrame</button>
+    </section>
+
+    <script>
+        /* BAGIAN 2: Sintaks Dasar [cite: 61, 62] */
+        // Ini adalah komentar satu baris
+        var x = 10; 
+        console.log("Output Bagian 2 (x):", x);
+
+        /* BAGIAN 3: Variabel & Operator [cite: 82, 84, 86] */
+        let a = 5;
+        const b = 10;
+        let result = a + b;
+        console.log("Output Bagian 3 (result):", result);
+        if (a < b && result === 15) {
+            console.log("Kondisi terpenuhi!");
+        }
+
+        /* BAGIAN 4: Konversi Tipe Data [cite: 100, 101, 102] */
+        let str = "123";
+        let num = Number(str);
+        console.log("Output Bagian 4 (num + 1):", num + 1);
+
+        /* BAGIAN 5: Kontrol Alur [cite: 114, 115, 120] */
+        let xFlow = 20;
+        if (xFlow > 10) {
+            console.log("X lebih besar dari 10");
+        }
+        for (let i = 1; i <= 5; i++) {
+            console.log("Looping Bagian 5 (i):", i);
+        }
+
+        /* BAGIAN 6: Fungsi [cite: 133, 137] */
+        function greet(name) {
+            return "Hello, " + name + "!";
+        }
+        console.log(greet("John"));
+
+        const sum = (a, b) => a + b;
+        console.log("Output Bagian 6 (sum):", sum(5, 3));
+
+        /* PRAKTIKUM 1: Ubah Konten [cite: 42, 43] */
+        function changeContent() {
+            document.getElementById("demo").innerHTML = "Konten Telah Diubah!";
+        }
+
+        /* PRAKTIKUM 7: Event Listener [cite: 153, 154] */
+        document.getElementById("myButton").addEventListener("click", function() {
+            document.getElementById("message").innerHTML = "Tombol telah diklik!";
+        });
+
+        /* PRAKTIKUM 8: Pengelolaan Waktu [cite: 165, 168] */
+        setTimeout(function() {
+            console.log("Ini muncul setelah 3 detik");
+        }, 3000);
+
+        // Contoh setInterval dibatasi agar tidak memenuhi console
+        let intervalCount = 0;
+        let intervalId = setInterval(function() {
+            console.log("Ini muncul setiap 2 detik");
+            intervalCount++;
+            if(intervalCount === 3) clearInterval(intervalId); 
+        }, 2000);
+
+        /* PRAKTIKUM 9: Validasi Form [cite: 183, 186] */
+        function validateForm() {
+            let x = document.getElementById("fname").value;
+            if (x == "") {
+                alert("Nama harus diisi!");
+            } else {
+                alert("Form disubmit!");
+            }
+        }
+
+        /* BAGIAN 10.2: Kontrol Animasi CSS [cite: 248, 251, 254] */
+        function startAnimation() {
+            const box = document.getElementById("myBox");
+            box.style.animation = "example 4s infinite";
+        }
+
+        function stopAnimation() {
+            const box = document.getElementById("myBox");
+            box.style.animation = "none";
+        }
+
+        /* BAGIAN 10.3: Transition [cite: 289] */
+        function moveBox() {
+            const box = document.getElementById("boxTransition");
+            box.classList.add("move");
+        }
+
+        /* BAGIAN 10.4: requestAnimationFrame [cite: 297, 298] */
+        let pos = 0;
+        let boxRAF = document.getElementById("boxRAF");
+
+        function animate() {
+            pos += 1;
+            boxRAF.style.left = pos + 'px';
+            // Berhenti di 500px atau lebar jendela [cite: 297, 306]
+            if (pos < 500 && pos < window.innerWidth) {
+                requestAnimationFrame(animate);
+            }
+        }
+
+        function startRAF() {
+            pos = 0; // Reset posisi
+            requestAnimationFrame(animate);
+        }
+    </script>
+</body>
+</html>
